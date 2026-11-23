@@ -77,3 +77,220 @@
   content-visibility: auto;
   contain-intrinsic-size: auto 900px;
 }
+
+/* ───── "Encaixe" cursor (see snap-cursor.jsx): only on with a real mouse ───── */
+.snap-cursor,
+.snap-cursor * {
+  cursor: none !important;
+}
+.snap-cursor :is(input, textarea, [contenteditable]) {
+  cursor: text !important;
+}
+.snap-cursor select {
+  cursor: default !important;
+}
+.snap-ring,
+.snap-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 150;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 200ms ease;
+  will-change: transform;
+}
+.snap-ring[data-shown="true"],
+.snap-dot[data-shown="true"] {
+  opacity: 1;
+}
+.snap-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--ink);
+  /* a thin outline in the page color: the dot stays visible over the navy band too */
+  box-shadow: 0 0 0 1.5px var(--bg);
+}
+.snap-ring {
+  width: 34px;
+  height: 34px;
+  border: 2px solid var(--accent-text);
+  border-radius: 999px;
+  transition:
+    opacity 200ms ease,
+    border-radius 250ms var(--ease-out-soft),
+    border-color 200ms ease;
+}
+.snap-ring[data-snapped="true"] {
+  border-color: var(--accent-text);
+}
+
+/* ───── Hero: the app on a computer behind everything, very blurred and faded ───── */
+.hero-shot {
+  position: absolute;
+  top: 56px;
+  right: -240px;
+  pointer-events: none;
+  opacity: 0.34;
+  filter: blur(3px) saturate(0.9);
+  transform: rotate(-5deg) scale(1.04);
+  transform-origin: top right;
+  /* gone before it reaches the text on the left (only alpha matters in a mask) */
+  -webkit-mask-image: linear-gradient(to left, #000 45%, transparent 95%);
+  mask-image: linear-gradient(to left, #000 45%, transparent 95%);
+  /* painted once on its own layer; the entrance only fades (scaling a blur re-blurs every frame) */
+  will-change: opacity;
+  contain: paint;
+  animation: shot-in 1.4s ease both;
+}
+@keyframes shot-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.34;
+  }
+}
+@media (max-width: 767px) {
+  .hero-shot {
+    top: 24px;
+    right: -700px;
+    opacity: 0.24;
+    animation: none;
+  }
+}
+
+/* ───── Final call: a task that ticks itself on hover or focus ───── */
+.todo-check {
+  fill: none;
+  stroke: var(--accent-ink);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 20;
+  stroke-dashoffset: 20;
+  transition: stroke-dashoffset 320ms 60ms var(--ease-out-soft);
+}
+.todo-cta:hover .todo-box,
+.todo-cta:focus-visible .todo-box {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+.todo-cta:hover .todo-check,
+.todo-cta:focus-visible .todo-check {
+  stroke-dashoffset: 0;
+}
+
+/* ───── "Sequência" between sections (see streak-run.jsx) ───── */
+.streak-run {
+  position: relative;
+  z-index: 5;
+  height: 1px;
+  margin-bottom: -1px; /* sits on the border line between the sections */
+  pointer-events: none;
+}
+.streak-row {
+  position: absolute;
+  top: -8px;
+  left: max(16px, env(safe-area-inset-left, 0px));
+  right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  animation: streak-out 600ms ease calc(var(--n) * var(--step) + 1800ms) forwards;
+}
+.streak-day {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  border-radius: 4px;
+  border: 1px solid var(--rule-strong);
+  background: var(--sunk);
+  animation: streak-fill 260ms cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--i) * var(--step)) forwards;
+}
+.streak-badge {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  margin-top: -2px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 0;
+  transform: scale(0.6);
+  animation: streak-badge 380ms cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--i) * var(--step)) forwards;
+}
+@keyframes streak-fill {
+  to {
+    background: var(--accent-text);
+    border-color: var(--accent-text);
+    transform: scale(1.15);
+  }
+}
+@keyframes streak-badge {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes streak-out {
+  to {
+    opacity: 0;
+  }
+}
+@media (max-width: 640px) {
+  .streak-badge {
+    font-size: 11.5px;
+  }
+}
+
+/* More app screens behind the hero, very blurred: one in the middle, one at the top left. */
+.hero-shot-2,
+.hero-shot-3 {
+  position: absolute;
+  pointer-events: none;
+  contain: paint;
+  will-change: opacity;
+}
+.hero-shot-2 {
+  top: 90px;
+  left: 44%;
+  opacity: 0.22;
+  filter: blur(4px);
+  transform: rotate(7deg);
+  animation: shot-in-2 1.6s ease both;
+}
+.hero-shot-3 {
+  top: 40px;
+  left: -60px;
+  width: 360px;
+  opacity: 0.14;
+  filter: blur(5px);
+  transform: rotate(-8deg);
+}
+@keyframes shot-in-2 {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.22;
+  }
+}
+@media (max-width: 767px) {
+  .hero-shot-2 {
+    left: 30%;
+    top: 60px;
+    opacity: 0.16;
+    animation: none;
+  }
+  .hero-shot-3 {
+    display: none;
+  }
+}

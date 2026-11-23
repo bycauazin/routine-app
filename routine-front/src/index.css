@@ -45,6 +45,8 @@
   --accent-active: #e88daf;
   --accent-ink: #253b57;
   --accent-text: #b8336a;
+  /* pink on a band painted with --ink (navy in light, creme in dark) */
+  --accent-on-ink: #f4a6c1;
   --accent-soft: rgb(244 166 193 / 0.22);
   --selected: #fce4ec;
   --highlight: rgb(244 166 193 / 0.4);
@@ -66,6 +68,26 @@
   --cat-workout: #d8efdf;
   --cat-class: #ecdff6;
   --cat-personal: #fbe0e9;
+
+  /* Chart colors of the categories (validated with the dataviz checks, light on
+     creme/white, dark on navy). Fixed order: work, classes, workout, study.
+     Always with direct labels: the orange/green pair needs them for color-blind readers. */
+  --chart-work: #4f78b8;
+  --chart-class: #e08a3c;
+  --chart-workout: #2f9e72;
+  --chart-study: #a35fc9;
+
+  /* "Céu do dia" (landing hero): the light of the hours 07, 10, 13, 17, 19, 21 and 23, and the moon. */
+  --sky-07: #fde8de;
+  --sky-10: #eef4fa;
+  --sky-13: #f4f8fb;
+  --sky-17: #fbe7d3;
+  --sky-19: #f6d9e2;
+  --sky-21: #dfe3f3;
+  --sky-23: #d3d8ec;
+  --sky-moon: #fffaf2;
+  /* edges of the skyline blocks: a soft white, not pure */
+  --sky-edge: rgb(255 255 255 / 0.78);
 
   /* Third-party brand (WhatsApp button on the public pages). */
   --whatsapp: #25d366;
@@ -95,6 +117,7 @@
   --accent-active: #f09bb9;
   --accent-ink: #16253a;
   --accent-text: #f4a6c1;
+  --accent-on-ink: #b8336a;
   --accent-soft: rgb(244 166 193 / 0.14);
   --selected: rgb(244 166 193 / 0.16);
   --highlight: rgb(244 166 193 / 0.3);
@@ -115,6 +138,21 @@
   --cat-workout: #22473a;
   --cat-class: #3d3159;
   --cat-personal: #4b2c3f;
+
+  --sky-07: #2c2c4c;
+  --sky-10: #1d3653;
+  --sky-13: #223d5c;
+  --sky-17: #3a3048;
+  --sky-19: #33284a;
+  --sky-21: #172540;
+  --sky-23: #121c30;
+  --sky-moon: #faf3e8;
+  --sky-edge: rgb(250 243 232 / 0.4);
+
+  --chart-work: #5684cf;
+  --chart-class: #c97a37;
+  --chart-workout: #2e9a70;
+  --chart-study: #9e69cb;
 
   --overlay: rgb(8 14 24 / 0.66);
   --shadow: none;
@@ -141,6 +179,7 @@
   --color-accent-active: var(--accent-active);
   --color-accent-ink: var(--accent-ink);
   --color-accent-text: var(--accent-text);
+  --color-accent-on-ink: var(--accent-on-ink);
   --color-accent-soft: var(--accent-soft);
   --color-selected: var(--selected);
   --color-highlight: var(--highlight);
@@ -160,6 +199,10 @@
   --color-cat-workout: var(--cat-workout);
   --color-cat-class: var(--cat-class);
   --color-cat-personal: var(--cat-personal);
+  --color-chart-work: var(--chart-work);
+  --color-chart-class: var(--chart-class);
+  --color-chart-workout: var(--chart-workout);
+  --color-chart-study: var(--chart-study);
   --color-whatsapp: var(--whatsapp);
   --color-whatsapp-ink: var(--whatsapp-ink);
 
