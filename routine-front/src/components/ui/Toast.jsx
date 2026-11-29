@@ -1,6 +1,7 @@
 import { X } from "lucide-react";
 import { createContext, useCallback, useContext, useMemo, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
+import { TopLayer } from "./TopLayer";
 
 const ToastContext = createContext(null);
 
@@ -71,6 +72,7 @@ export function ToastProvider({ children }) {
   return (
     <ToastContext value={toast}>
       {children}
+      <TopLayer>
       <div aria-live="polite" className="pointer-events-none fixed inset-x-3 bottom-24 z-[60] flex flex-col items-center gap-2 md:inset-x-auto md:right-6 md:bottom-6 md:items-end">
         {toasts.map((t) => (
           <div
@@ -101,6 +103,7 @@ export function ToastProvider({ children }) {
           </div>
         ))}
       </div>
+      </TopLayer>
     </ToastContext>
   );
 }

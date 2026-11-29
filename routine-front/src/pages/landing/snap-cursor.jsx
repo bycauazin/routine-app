@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { TopLayer } from "@/components/ui/TopLayer";
 import "./snap-cursor.css";
 
 /** What the ring snaps to. Text fields keep the normal text cursor. */
@@ -145,9 +146,9 @@ export function SnapCursor() {
   }, []);
 
   return (
-    <>
+    <TopLayer>
       <span ref={ringRef} className="snap-ring" aria-hidden />
       <span ref={dotRef} className="snap-dot" aria-hidden />
-    </>
+    </TopLayer>
   );
 }
