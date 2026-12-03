@@ -2,6 +2,21 @@
 
 <!-- Fonte da verdade da tarefa em andamento. Atualize ao mudar de etapa; um agente continua daqui. -->
 
+## Marca nova + imagem de prévia (2026-12-03) · publicado
+
+- Marca escolhida pelo usuário: logo adesivo numa bola rosa-clara `#f8d8da` + nome com riscos de velocidade, "nuCorre" itálico inclinado e "nu" rosa. Aplicada em `Brand.jsx` (`.brand-mark`, `.brand-word` no index.css), na abertura (`site-intro.css`) e nos ícones (`public/logo.svg`, `favicon.svg`, `npm run pwa:icons`).
+- Imagem de prévia (LinkedIn etc.): `routine-front/public/og-image.png`, gerada por `npm run og:image` (`scripts/make-og-image.mjs`, Chrome headless). Metas og/twitter no `index.html`. Versões antigas em `routine-front/og-versions/`.
+- Testes (Codex): com Vitest 5.1.0 e Node 26.13.1, o erro `reading 'config'` se reproduz com `c:\` minúsculo no cmd. Com `C:\` maiúsculo, 34 testes passam. Build OK; lint com 8 avisos. O contorno está no README do frontend.
+- Produção: `https://nucorre.bycauazin.com.br/` e `og-image.png` respondem HTTP 200 com o user-agent do LinkedIn. O HTML aponta para a imagem, idêntica à do repositório, PNG 1200×630. Textos alternativos do Open Graph e Twitter atualizados para descrever a arte escolhida (`39a8d5d` na main) e confirmados em produção. Pendente: conferir o cartão renderizado no LinkedIn Post Inspector com uma sessão autenticada.
+
+## Centralização da abertura (2026-12-03) · publicado
+
+- A abertura ativa usa `display: grid` para centralizar o conjunto da marca. Chrome confirmou o centro em 1366×768 e 390×844. Frontend: 34 testes e build passaram. Commit `d5a558a` na main. CSS publicado confirmado no domínio público.
+
+## Título da página inicial (2026-12-03) · publicado
+
+- Título: “Planeje sua semana. Marque o que fez.” O destaque rosa e a composição foram mantidos. Chrome validou o título em 1366×768 e 390×844; os 34 testes e o build passaram. Commit `0009ece` na main. Novo título confirmado no bundle público.
+
 ## Publicado (2026-11-26) · https://nucorrebc.vercel.app
 
 - Repositório: github.com/bycauazin/routine-app (privado), branch main.

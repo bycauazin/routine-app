@@ -64,10 +64,10 @@ function Hero() {
           <div>
             <h1 id="hero-title" className="w-fit text-[38px] leading-[1.03] font-[700] tracking-[-0.04em] sm:text-[56px] lg:text-[64px]">
               <span className="rise-line" style={{ "--d": "60ms" }}>
-                Sua semana inteira,
+                Planeje sua semana.
               </span>
               <span className="rise-line" style={{ "--d": "180ms" }}>
-                <span className="mark-pink">um dia de cada vez.</span>
+                <span className="mark-pink">Marque o que fez.</span>
               </span>
             </h1>
             <p className="mt-5 max-w-[540px] animate-[fade-up_700ms_ease_360ms_backwards] text-[16.5px] leading-relaxed text-muted sm:text-[18px]">

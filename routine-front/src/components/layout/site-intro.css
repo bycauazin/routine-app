@@ -99,8 +99,27 @@
   transition: opacity 0.3s ease;
 }
 
-.intro-word > span {
+.intro-word > span,
+.intro-letters > span {
   display: inline-block;
+}
+
+/* nuCorre wordmark (.brand-word in index.css): speed lines, then the letters italic and
+   slanted, "nu" in pink. The slant is on the wrapper: each letter's typing animation owns its transform. */
+.intro-word > .intro-speed {
+  display: flex;
+  margin-right: 0.16em;
+}
+.intro-speed i {
+  background: var(--intro-accent);
+}
+.intro-letters {
+  font-style: italic;
+  transform: skewX(-9deg);
+  padding-right: 0.08em;
+}
+.intro-nu {
+  color: var(--intro-accent);
 }
 
 .intro-enter {

@@ -304,13 +304,56 @@
     font-style: normal;
   }
 
-  /* nuCorre wordmark (chosen by the user on 2026-11-26): Inter, heavier and tighter than the UI. */
+  /* nuCorre logo (chosen by the user on 2026-12-03, same as public/og-image.png): the sticker on
+     a light pink disc (pink at 35% over creme, solid so it reads the same on navy). */
+  .brand-mark {
+    position: relative;
+    display: inline-block;
+    flex: none;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #f8d8da;
+  }
+  .brand-mark > img {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    height: 93%;
+    width: auto;
+  }
+
+  /* nuCorre wordmark (same date): pink speed lines, then Inter 800 italic and slanted, "nu" in the accent. */
   .brand-word {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.16em;
     font-family: var(--font-sans);
     font-weight: 800;
-    letter-spacing: -0.035em;
+    letter-spacing: -0.045em;
     line-height: 1;
     color: var(--ink);
+    white-space: nowrap;
+  }
+  .brand-speed {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.11em;
+  }
+  .brand-speed i {
+    height: 0.11em;
+    min-height: 2px;
+    border-radius: 9px;
+    background: var(--accent);
+  }
+  .brand-speed i:nth-child(1) { width: 0.61em; }
+  .brand-speed i:nth-child(2) { width: 0.42em; }
+  .brand-speed i:nth-child(3) { width: 0.26em; }
+  .brand-name {
+    display: inline-block;
+    font-style: italic;
+    transform: skewX(-9deg);
+    padding-right: 0.08em;
   }
 
   /* Key figures: tight, semibold, aligned digits. */

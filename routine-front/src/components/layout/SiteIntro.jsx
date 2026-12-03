@@ -81,14 +81,21 @@ export function SiteIntro() {
       <span className="intro-corner">~/nucorre</span>
       <div className="intro-stack">
         <div className="intro-mark-wrap">
-          <BrandMark onBrand className="intro-mark h-[132px]" />
+          <BrandMark className="intro-mark h-[132px]" />
         </div>
         <p className="intro-word">
-          {text.split("").map((ch, i) => (
-            <span key={i} className="intro-enter">
-              {ch}
-            </span>
-          ))}
+          <span className="brand-speed intro-speed">
+            <i />
+            <i />
+            <i />
+          </span>
+          <span className="intro-letters">
+            {text.split("").map((ch, i) => (
+              <span key={i} className={i < 2 ? "intro-enter intro-nu" : "intro-enter"}>
+                {ch}
+              </span>
+            ))}
+          </span>
           <span className="intro-caret" />
         </p>
         <p className="intro-tagline">

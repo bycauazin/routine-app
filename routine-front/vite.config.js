@@ -35,8 +35,11 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ["**/*.{js,css,html,svg,png,ico,woff2}"],
+        // The link preview image is for other sites' crawlers: not precached, and opening it
+        // directly must reach the real file, never the app shell.
+        globIgnores: ["**/og-image.png"],
         navigateFallback: "/index.html",
-        navigateFallbackDenylist: [/^\/api/],
+        navigateFallbackDenylist: [/^\/api/, /^\/og-image\.png$/],
         runtimeCaching: [{ urlPattern: ({ url }) => url.pathname.startsWith("/api"), handler: "NetworkOnly" }],
         cleanupOutdatedCaches: true,
       },
