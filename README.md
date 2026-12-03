@@ -1,5 +1,23 @@
 # nuCorre · bycauazin
 
+[![nuCorre: controle de rotina](https://nucorre.bycauazin.com.br/og-image.png)](https://nucorre.bycauazin.com.br)
+
+**[Abrir o app](https://nucorre.bycauazin.com.br)** (tem conta de demonstração)
+
+Minha semana vivia numa planilha. Planejar era fácil; o difícil era saber, no meio do dia, o que vinha agora. O nuCorre resolve isso: cada dia vira uma lista em ordem de horário, com um check para cada coisa. Dá para instalar no celular e mandar "fiz o treino" pelo Telegram.
+
+## Por dentro
+
+- O dia é montado a partir das regras da semana na primeira vez que alguém abre, e abrir de novo não duplica nada.
+- Cada pessoa só enxerga os próprios dados: as chaves estrangeiras são compostas `(id, user_id)` e um registro de outra pessoa responde 404.
+- No celular funciona como app (PWA), mas os dados privados nunca vão para o cache.
+
+## Como foi feito
+
+Mesma estrutura do [Cacau](https://github.com/bycauazin/finance-app), feito com a ajuda de agentes de IA (Claude Code e Codex). As pastas `.agents/`, `AGENTS.md` e `CLAUDE.md` são a memória que os dois compartilham.
+
+## Sobre o projeto
+
 Controle de rotina no formato da planilha da semana: blocos fixos com dia e horário (trabalho, condução, estudo,
 treino), aulas com cada aluno, hábitos diários com sequência, tarefas avulsas e refeições. Todo dia vira uma lista
 em ordem de horário, com um check para cada coisa feita. Irmão do Cacau (antigo Finance), com a mesma estrutura. Antes se chamava Routine: pastas, banco e código ainda usam esse nome.
