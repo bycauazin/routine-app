@@ -1,6 +1,6 @@
 # Interface do nuCorre
 
-Aplicação React e Vite. Comece pelo [mapa do código](src/README.md). A raiz explica como [rodar a API e a interface](../README.md#como-rodar-desenvolvimento).
+Aplicação React e Vite. Comece pelo [mapa do código](src/README.md). O [guia de desenvolvimento](../docs/DESENVOLVIMENTO.md) explica como rodar a API e a interface.
 
 Rode `npm test`, `npm run lint` e `npm run build` nesta pasta.
 
